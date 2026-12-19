@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Fades + slides its child in, driven by a slice [begin]..[end] of a parent
 /// controller. Used to build staggered entrance sequences.

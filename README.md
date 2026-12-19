@@ -23,6 +23,8 @@ Fonts: Montserrat 800 (display), Inter 400 (body), Lora 500 italic (accent), loa
 4. **Special Offer**: confetti rain, the 20% seal spins in and keeps a slow wobble, Hero car flight from Home, live countdown, promo code flips to "COPIED", heart toggles with a bounce, clock icon ticks.
 
 ## Run
+Needs Flutter 3.47 or newer (tested on 3.50.3). It uses the `material_ui` package, which replaces `package:flutter/material.dart`.
+
 ```bash
 flutter pub get
 flutter run

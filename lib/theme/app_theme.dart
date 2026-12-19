@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 /// Eagle Motors brand palette (from the Brand Identity Guidelines).
@@ -52,11 +52,9 @@ ThemeData buildEagleTheme() {
     scaffoldBackgroundColor: EagleColors.surface,
   );
   return base.copyWith(
+    // Screen-to-screen transitions use the custom FadeScaleRoute
+    // (lib/widgets/animations.dart), so no pageTransitionsTheme is needed.
     textTheme: GoogleFonts.interTextTheme(base.textTheme),
-    pageTransitionsTheme: const PageTransitionsTheme(builders: {
-      TargetPlatform.android: CupertinoPageTransitionsBuilder(),
-      TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
-    }),
   );
 }
 
