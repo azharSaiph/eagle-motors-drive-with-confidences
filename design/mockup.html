@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#5D0F1D; --maroon2:#7A1B2E; --maroonDeep:#3A0812;
+    --coral:#F55B59; --white:#FFFFFF; --slate:#32353A; --cream:#F2F1EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1536px;height:1024px;background:var(--cream);font-family:Inter,sans-serif;color:var(--slate);overflow:hidden;position:relative}
+  .stage{display:flex;justify-content:center;gap:34px;padding-top:22px}
+  .phone{width:470px;height:980px;border-radius:72px;background:#111;padding:12px;position:relative;
+    box-shadow:0 30px 60px rgba(58,8,18,.22),0 0 0 2px #cfcfcf inset, 0 0 0 4px #e8e8e8}
+  .screen{width:100%;height:100%;border-radius:60px;overflow:hidden;position:relative;background:#fff}
+  .status{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:8px 40px 0 52px;font-weight:600;font-size:17px;z-index:5}
+  .island{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:126px;height:36px;border-radius:20px;background:#000;z-index:6}
+  .sicons{display:flex;gap:6px;align-items:center}
+  .home-ind{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:140px;height:5px;border-radius:3px;background:#111;z-index:5}
+
+  /* Screen 1 */
+  .s1{background:radial-gradient(120% 70% at 50% 20%, #8A2236 0%, var(--maroon) 45%, var(--maroonDeep) 100%);color:#fff}
+  .s1 .status{color:#fff}
+  .s1 .home-ind{background:#fff}
+  .brand{position:absolute;top:84px;left:0;right:0;text-align:center}
+  .brand img{width:88px;height:88px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.35))}
+  .wordmark{font-family:Montserrat;font-weight:800;font-style:italic;font-size:46px;letter-spacing:1px;line-height:1;margin-top:10px}
+  .wordmark sup{font-size:14px;font-style:normal;vertical-align:top;position:relative;top:4px;margin-left:2px}
+  .motors{display:flex;align-items:center;justify-content:center;gap:10px;font-family:Montserrat;font-weight:700;font-size:15px;letter-spacing:7px;margin-top:6px}
+  .motors i{display:block;width:44px;height:2px;background:currentColor;opacity:.8}
+  .tag{font-family:Lora;font-style:italic;font-weight:500;font-size:16px;opacity:.85;margin-top:8px}
+  .glow{position:absolute;top:360px;left:50%;transform:translateX(-50%);width:420px;height:200px;border-radius:50%;background:radial-gradient(closest-side,rgba(245,91,89,.45),transparent)}
+  .floor{position:absolute;top:545px;left:30px;right:30px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}
+  .car1{position:absolute;top:322px;left:-6px;width:460px}
+  .lights{position:absolute;top:300px;left:0;right:0;height:40px;display:flex;justify-content:space-around;opacity:.5}
+  .s1copy{position:absolute;top:618px;left:0;right:0;text-align:center}
+  .h1{font-family:Montserrat;font-weight:800;font-size:33px;line-height:1.15}
+  .h1 .c{color:var(--coral)}
+  .sub{font-size:16px;opacity:.85;margin-top:12px;line-height:1.45}
+  .dots{display:flex;justify-content:center;gap:9px;margin-top:20px}
+  .dots b{width:9px;height:9px;border-radius:5px;background:rgba(255,255,255,.35)}
+  .dots b.on{width:26px;background:var(--coral)}
+  .btnw{position:absolute;bottom:92px;left:40px;right:40px;height:60px;border-radius:30px;background:#fff;color:var(--maroon);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;gap:12px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .btnw .arr{position:absolute;right:10px;width:42px;height:42px;border-radius:21px;background:var(--maroon);display:flex;align-items:center;justify-content:center}
+  .learn{position:absolute;bottom:52px;left:0;right:0;text-align:center;font-size:15px;text-decoration:underline;text-underline-offset:4px;opacity:.9}
+  .swoosh{position:absolute;bottom:0;left:0;right:0;height:120px}
+
+  /* Screen 2 */
+  .topbar{position:absolute;top:66px;left:30px;right:30px;display:flex;align-items:center;justify-content:space-between}
+  .mini{display:flex;align-items:center;gap:10px}
+  .mini img{width:40px;height:40px}
+  .mini .t{font-family:Montserrat;font-weight:800;font-style:italic;font-size:19px;color:var(--maroon);line-height:1}
+  .mini .t small{display:block;font-style:normal;font-weight:700;font-size:9px;letter-spacing:4px;color:var(--slate);margin-top:2px}
+  .iconbtn{width:42px;height:42px;border-radius:21px;background:#F6F2F0;display:flex;align-items:center;justify-content:center}
+  .s2h{position:absolute;top:128px;left:32px;right:30px}
+  .s2h h2{font-family:Montserrat;font-weight:800;font-size:30px;line-height:1.12;color:var(--slate)}
+  .s2h h2 span{color:var(--maroon)}
+  .s2h p{font-size:15px;color:#6b6e73;margin-top:8px;line-height:1.4}
+  .hero2{position:absolute;top:238px;left:18px;right:18px;height:190px;border-radius:26px;overflow:hidden;background:linear-gradient(160deg,#FBF4F2 0%,#F2E3E3 100%)}
+  .hero2 .arc{position:absolute;right:-60px;top:-80px;width:280px;height:280px;border-radius:50%;border:34px solid rgba(245,91,89,.12)}
+  .hero2 img{position:absolute;left:10px;bottom:8px;width:392px}
+  .hero2 .pill{position:absolute;top:14px;left:16px;background:var(--maroon);color:#fff;font-size:11px;font-weight:600;padding:6px 11px;border-radius:12px;letter-spacing:.5px}
+  .grid{position:absolute;top:446px;left:22px;right:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .card{background:#fff;border-radius:18px;height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;box-shadow:0 4px 16px rgba(58,8,18,.08);font-size:14px;font-weight:500;color:var(--slate);text-align:center;line-height:1.2}
+  .ic{width:38px;height:38px;border-radius:12px;background:rgba(93,15,29,.08);display:flex;align-items:center;justify-content:center}
+  .sect{position:absolute;top:666px;left:30px;right:30px;display:flex;justify-content:space-between;align-items:baseline}
+  .sect h3{font-family:Montserrat;font-weight:800;font-size:21px;color:var(--slate)}
+  .sect a{font-size:13px;color:var(--coral);font-weight:600}
+  .services{position:absolute;top:704px;left:22px;right:22px;display:flex;gap:10px}
+  .svc{flex:1;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(58,8,18,.08)}
+  .svc img{width:100%;height:104px;object-fit:cover;display:block}
+  .svc div{text-align:center;font-size:14px;font-weight:600;padding:9px 0 10px;color:var(--slate)}
+  .btnm{position:absolute;left:26px;right:26px;height:60px;border-radius:30px;background:linear-gradient(90deg,var(--maroon),var(--maroon2));color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;font-size:18px;box-shadow:0 10px 22px rgba(93,15,29,.35)}
+
+  /* Screen 3 */
+  .s3{background:#fff}
+  .s3bg{position:absolute;top:0;left:0;right:0;height:560px;background:linear-gradient(180deg,#FBF3F1 0%,#fff 100%)}
+  .badge{position:absolute;top:128px;left:30px;display:flex;align-items:center;gap:7px;background:rgba(245,91,89,.14);color:#C8403F;font-weight:600;font-size:14px;padding:8px 14px;border-radius:18px}
+  .s3h{position:absolute;top:178px;left:30px}
+  .s3h h2{font-family:Montserrat;font-weight:800;font-size:34px;color:var(--slate)}
+  .s3h p{font-size:16px;color:#6b6e73;margin-top:8px;line-height:1.45}
+  .s3h p b{color:var(--maroon)}
+  .seal{position:absolute;top:128px;right:-30px;width:172px;height:172px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8A2236,var(--maroon) 55%,var(--maroonDeep));display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transform:rotate(-12deg);box-shadow:0 14px 30px rgba(93,15,29,.35);border:5px solid #fff;outline:2px solid var(--coral)}
+  .seal .pct{font-family:Montserrat;font-weight:800;font-size:50px;line-height:.95}
+  .seal .pct sup{font-size:30px}
+  .seal .off{font-family:Montserrat;font-weight:800;font-size:29px;color:var(--coral);letter-spacing:2px;margin-right:24px}
+  .conf{position:absolute;width:10px;height:4px;border-radius:2px}
+  .car3{position:absolute;top:268px;left:-14px;width:478px}
+  .shadow3{position:absolute;top:500px;left:60px;right:40px;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent)}
+  .valid{position:absolute;top:578px;left:26px;right:26px;height:80px;border-radius:20px;background:#F7F4F2;display:flex;align-items:center;gap:16px;padding:0 22px}
+  .valid .ic{width:48px;height:48px;border-radius:14px;background:#fff}
+  .valid small{display:block;font-size:13px;color:#7a7d82}
+  .valid strong{display:block;font-size:18px;color:var(--slate);margin-top:2px}
+  .valid .code{margin-left:auto;border:1.5px dashed var(--coral);color:var(--coral);font-family:Montserrat;font-weight:800;font-size:14px;padding:7px 10px;border-radius:10px;letter-spacing:1px}
+  .share{position:absolute;top:780px;left:30px;right:30px}
+  .share h4{font-family:Montserrat;font-weight:800;font-size:20px;color:var(--slate)}
+  .share p{font-size:14px;color:#7a7d82;margin-top:4px}
+  .sharebtn{position:absolute;top:846px;left:26px;right:26px;height:54px;border-radius:27px;border:1.5px solid rgba(93,15,29,.25);display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px;color:var(--maroon)}
+  .wave3{position:absolute;bottom:0;left:0;right:0;height:60px}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- ============ SCREEN 1 : Splash / Onboarding ============ -->
+  <div class="phone"><div class="screen s1">
+    <div class="island"></div>
+    <div class="status"><span>9:41</span><span class="sicons">
+      <svg width="20" height="13" viewBox="0 0 20 13" fill="#fff"><rect x="0" y="9" width="3.5" height="4" rx="1"/><rect x="5.3" y="6" width="3.5" height="7" rx="1"/><rect x="10.6" y="3" width="3.5" height="10" rx="1"/><rect x="15.9" y="0" width="3.5" height="13" rx="1"/></svg>
+      <svg width="18" height="13" viewBox="0 0 24 17" fill="#fff"><path d="M12 3.5c3.4 0 6.5 1.3 8.8 3.5L23 4.8C20.1 2 16.2.3 12 .3S3.9 2 1 4.8L3.2 7C5.5 4.8 8.6 3.5 12 3.5zm0 5c2 0 3.8.8 5.2 2l2.2-2.2C17.4 6.4 14.8 5.3 12 5.3S6.6 6.4 4.6 8.3l2.2 2.2c1.4-1.2 3.2-2 5.2-2zm0 5c-.8 0-1.6.3-2.2.9L12 16.6l2.2-2.2c-.6-.6-1.4-.9-2.2-.9z"/></svg>
+      <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#fff" opacity=".5"/><rect x="2.5" y="2.5" width="19" height="8" rx="2" fill="#fff"/><rect x="24.5" y="4.5" width="2" height="4" rx="1" fill="#fff" opacity=".5"/></svg>
+    </span></div>
+
+    <div class="brand">
+      <img src="../assets/images/emblem.png">
+      <div class="wordmark">EAGLE<sup>®</sup></div>
+      <div class="motors"><i></i>MOTORS<i></i></div>
+      <div class="tag">Drive with Confidence</div>
+    </div>
+    <div class="glow"></div>
+    <div class="floor"></div>
+    <img class="car1" src="../assets/images/car_front.png">
+
+    <div class="s1copy">
+      <div class="h1">Arrive in Style<br><span class="c">Own Every Moment</span></div>
+      <div class="sub">Premium chauffeured cars for<br>weddings, graduations &amp; VIP events</div>
+      <div class="dots"><b class="on"></b><b></b><b></b><b></b></div>
+    </div>
+    <div class="btnw">Get Started<span class="arr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    <div class="learn">Learn More</div>
+    <svg class="swoosh" viewBox="0 0 446 120" preserveAspectRatio="none"><path d="M0 95 C120 60 300 125 446 70" stroke="#F55B59" stroke-width="2.5" fill="none" opacity=".9"/><path d="M0 108 C140 80 300 130 446 90" stroke="#F55B59" stroke-width="1.2" fill="none" opacity=".45"/></svg>
+    <div class="home-ind"></div>
+  </div></div>
+
+  <!-- ============ SCREEN 2 : Home / Services ============ -->
+  <div class="phone"><div class="screen" style="background:#FCFAF9">
+    <div class="island"></div>
+    <div class="status"><span>9:41</span><span class="sicons">
+      <svg width="20" height="13" viewBox="0 0 20 13" fill="#111"><rect x="0" y="9" width="3.5" height="4" rx="1"/><rect x="5.3" y="6" width="3.5" height="7" rx="1"/><rect x="10.6" y="3" width="3.5" height="10" rx="1"/><rect x="15.9" y="0" width="3.5" height="13" rx="1"/></svg>
+      <svg width="18" height="13" viewBox="0 0 24 17" fill="#111"><path d="M12 3.5c3.4 0 6.5 1.3 8.8 3.5L23 4.8C20.1 2 16.2.3 12 .3S3.9 2 1 4.8L3.2 7C5.5 4.8 8.6 3.5 12 3.5zm0 5c2 0 3.8.8 5.2 2l2.2-2.2C17.4 6.4 14.8 5.3 12 5.3S6.6 6.4 4.6 8.3l2.2 2.2c1.4-1.2 3.2-2 5.2-2zm0 5c-.8 0-1.6.3-2.2.9L12 16.6l2.2-2.2c-.6-.6-1.4-.9-2.2-.9z"/></svg>
+      <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#111" opacity=".4"/><rect x="2.5" y="2.5" width="19" height="8" rx="2" fill="#111"/><rect x="24.5" y="4.5" width="2" height="4" rx="1" fill="#111" opacity=".4"/></svg>
+    </span></div>
+
+    <div class="topbar">
+      <div class="mini"><img src="../assets/images/emblem.png"><div class="t">EAGLE<small>MOTORS</small></div></div>
+      <div class="iconbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5D0F1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+    </div>
+    <div class="s2h">
+      <h2>Car Rental<br><span>for Every Occasion</span></h2>
+      <p>Make every special moment unforgettable</p>
+    </div>
+    <div class="hero2">
+      <div class="arc"></div>
+      <span class="pill">SHOWROOM FLEET</span>
+      <img src="../assets/images/car_side.png">
+    </div>
+
+    <div class="grid">
+      <div class="card"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5D0F1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg></span>Premium Fleet</div>
+      <div class="card"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5D0F1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></span>Professional Chauffeurs</div>
+      <div class="card"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5D0F1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>Safe &amp; Reliable</div>
+      <div class="card"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5D0F1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>24/7 Support</div>
+    </div>
+
+    <div class="sect"><h3>Our Services</h3><a>See all</a></div>
+    <div class="services">
+      <div class="svc"><img src="../assets/images/wedding.jpg"><div>Weddings</div></div>
+      <div class="svc"><img src="../assets/images/graduation.jpg" style="object-position:50% 35%"><div>Graduation</div></div>
+      <div class="svc"><img src="../assets/images/vip_event.jpg"><div>VIP Events</div></div>
+    </div>
+    <div class="btnm" style="bottom:36px">Book Now <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="home-ind"></div>
+  </div></div>
+
+  <!-- ============ SCREEN 3 : Special Offer ============ -->
+  <div class="phone"><div class="screen s3">
+    <div class="s3bg"></div>
+    <div class="island"></div>
+    <div class="status"><span>9:41</span><span class="sicons">
+      <svg width="20" height="13" viewBox="0 0 20 13" fill="#111"><rect x="0" y="9" width="3.5" height="4" rx="1"/><rect x="5.3" y="6" width="3.5" height="7" rx="1"/><rect x="10.6" y="3" width="3.5" height="10" rx="1"/><rect x="15.9" y="0" width="3.5" height="13" rx="1"/></svg>
+      <svg width="18" height="13" viewBox="0 0 24 17" fill="#111"><path d="M12 3.5c3.4 0 6.5 1.3 8.8 3.5L23 4.8C20.1 2 16.2.3 12 .3S3.9 2 1 4.8L3.2 7C5.5 4.8 8.6 3.5 12 3.5zm0 5c2 0 3.8.8 5.2 2l2.2-2.2C17.4 6.4 14.8 5.3 12 5.3S6.6 6.4 4.6 8.3l2.2 2.2c1.4-1.2 3.2-2 5.2-2zm0 5c-.8 0-1.6.3-2.2.9L12 16.6l2.2-2.2c-.6-.6-1.4-.9-2.2-.9z"/></svg>
+      <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#111" opacity=".4"/><rect x="2.5" y="2.5" width="19" height="8" rx="2" fill="#111"/><rect x="24.5" y="4.5" width="2" height="4" rx="1" fill="#111" opacity=".4"/></svg>
+    </span></div>
+    <div class="topbar">
+      <div class="iconbtn" style="background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#32353A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></div>
+      <div class="iconbtn" style="background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)"><svg width="20" height="20" viewBox="0 0 24 24" fill="#F55B59" stroke="#F55B59" stroke-width="2" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></div>
+    </div>
+
+    <!-- confetti -->
+    <span class="conf" style="top:100px;left:260px;background:#F55B59;transform:rotate(30deg)"></span>
+    <span class="conf" style="top:140px;left:220px;background:#5D0F1D;transform:rotate(-40deg)"></span>
+    <span class="conf" style="top:300px;left:300px;background:#F55B59;transform:rotate(70deg)"></span>
+    <span class="conf" style="top:330px;left:410px;background:#5D0F1D;transform:rotate(10deg)"></span>
+    <span class="conf" style="top:92px;left:180px;background:#F5B3B2;transform:rotate(-15deg)"></span>
+    <span class="conf" style="top:290px;left:230px;background:#5D0F1D;transform:rotate(55deg)"></span>
+
+    <div class="badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8403F" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Limited Time</div>
+    <div class="s3h">
+      <h2>Special Offer</h2>
+      <p>Book now and get<br><b>20% OFF</b> on all packages</p>
+    </div>
+    <div class="seal"><div class="pct">20<sup>%</sup></div><div class="off">OFF</div></div>
+
+    <div class="shadow3"></div>
+    <img class="car3" src="../assets/images/car_rear.png">
+
+    <div class="valid">
+      <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5D0F1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></span>
+      <div><small>Offer Valid Until</small><strong>Jan 31, 2027</strong></div>
+      <span class="code">EAGLE20</span>
+    </div>
+    <div class="btnm" style="top:680px">Book Now <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+
+    <div class="share"><h4>Share Offer</h4><p>Share this offer with your friends</p></div>
+    <div class="sharebtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5D0F1D" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Share Now</div>
+    <svg class="wave3" viewBox="0 0 446 60" preserveAspectRatio="none"><path d="M0 40 C120 10 300 60 446 20 L446 60 L0 60z" fill="#5D0F1D"/><path d="M0 34 C120 4 300 54 446 14" stroke="#F55B59" stroke-width="2" fill="none"/></svg>
+    <div class="home-ind" style="background:#fff"></div>
+  </div></div>
+
+</div>
+</body>
+</html>
